@@ -1,0 +1,141 @@
+from typing import *
+from dataclasses import dataclass
+import unittest
+import sys
+sys.setrecursionlimit(10**6)
+
+#Lillian Schnick, Alex Chang
+#* Section 1 (Git)
+#persnickety
+
+#* Section 2 (Data Definitions)
+
+#* 1)
+Celcius : TypeAlias = float #in celcius
+Farenheight : TypeAlias = float #in farenheight
+temp1 : Celcius = 0
+temp2 : Farenheight = 23
+def conversion(celtemp : Celcius) -> Farenheight:
+    pass
+
+#* 2)
+Cost : TypeAlias = float # in cents
+item1 : Cost = 67
+item2 : Cost = 250
+
+#* 3)
+Name : TypeAlias = str
+@dataclass(frozen = True)
+class Price_Record ():
+    price1 : Cost
+    item : Name
+
+price1 = 75
+price1 = 66
+item = "CD1"
+item = "Movie1"
+record1 = Price_Record(75, "Movie5")
+record2 = Price_Record(66, "CD7")
+#* 4)
+Url : TypeAlias = str
+Date : TypeAlias = int
+@dataclass(frozen = True)
+class date ():
+    day : Date
+    month : Date
+    year : Date
+
+@dataclass(frozen = True)
+class open_tab ():
+    url1 : Url
+    date1 : date
+
+tab1 = open_tab("abc.com", date1= date(12, 12, 12))
+tab2 = open_tab("test.com", date1= date(1, 2, 2020))
+#* Section 3 (Signature, Purpose Statements, Headers)
+
+#* 1)
+# Returns the price of an item + its sales tax
+def sales_tax(p1 : Cost) -> Cost:
+    pass
+
+#* 2)
+# Return price of given item
+def find_price(item1 : Name) -> Cost:
+    pass
+
+#* 3)
+# Return median income from given geo region and database
+def find_median_income(region : Name, db : str) -> int:
+    pass
+
+#* 4)
+# return cities that overlap with given geo region from given db
+def find_overlap(region : Name, db : str) -> str:
+    pass
+
+#* Section 4 (Test Cases)
+
+class Section4TestCases(unittest.TestCase):
+
+    #* 1)
+    def test_second_largest(self):
+        x = second_largest(5, 6, 7)
+        self.assertEqual(x, 6)
+
+    #* 2)
+    def test_any_upper(self):
+        self.assertTrue(any_upper("under"), True)
+        self.assertTrue(any_upper("Upper"), False)
+        self.assertTrue(any_upper("uPper"), False)
+        self.assertTrue(any_upper("upp .,][)(=-&&||**eR"), False)
+
+    #* 3)
+    def test_northen_most(self):
+        test1 = northern_most("Arizona", "Maine")
+        self.assertEqual(test1, "Maine")
+        test1 = northern_most("NewYork", "Florida")
+        self.assertEqual(test1, "NewYork")
+
+#* Section 5 (Whole Functions)
+
+#* 1)
+feet : TypeAlias = float
+meter : TypeAlias = float
+#coverts feet to meters
+def f2m(ft : feet) -> float:
+    meters : meter = ft * .3048
+    return meters
+
+#* 2)
+Frequency : TypeAlias = int # in Hz
+Time : TypeAlias = int # in secs
+@dataclass(frozen = True)
+class Musical_note:
+    pitch : Frequency
+    duration : Time
+
+#* 3)
+#returns one octave above input
+def up_one_octave(x : Frequency) -> int:
+    return (x * 2)
+
+#* 4)
+
+#* Section 5 Test cases
+#assertAlmostEqual
+class Section5TestCases(unittest.TestCase):
+def test_f2m(self):
+    y = f2m(2)
+    z = f2m(1.75)
+    self.assertAlmostEqual(y, (2*.3048))
+    self.assertAlmostEqual(z, (1.75*.3048))
+    pass
+
+def test_up_octave(self):
+    x = up_one_octave(2)
+    y = up_one_octave(7)
+    self.assertEqual(x, 4)
+    self.assertEqual(y, 14)
+    pass
+
